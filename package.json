@@ -1,6 +1,6 @@
 {
   "name": "hast-util-compose",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "hast utility to compose multiple source trees into a single tree",
   "type": "module",
   "main": "./dist/index.js",
