@@ -218,12 +218,9 @@ This package is fully typed with TypeScript (using JSDoc). It exports the types 
 
 This package is ESM-only and works in environments with native `structuredClone` and `Object.hasOwn`. No Node.js built-in modules are used in the implementation.
 
-## Related
+## My Plugins
 
-*   [mdast-util-compose](https://github.com/ipikuka/mdast-util-compose)
-*   [unist-util-find-between](https://github.com/ipikuka/unist-util-find-between)
-*   [remark-flexible-toc](https://github.com/ipikuka/remark-flexible-toc)
-*   [rehype-flexible-slug](https://github.com/ipikuka/rehype-flexible-slug)
+I like to contribute the Unified / Remark / MDX ecosystem, so I recommend you to have a look my plugins.
 
 ### Support My Work ([become a sponsor](https://github.com/sponsors/ipikuka) 🚀)
 
