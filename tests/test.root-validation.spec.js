@@ -29,7 +29,7 @@ function chain(length) {
 /** @param {Root} root */
 function compareRootCount(root) {
   const children = validateCloneGraph(root.children);
-  assert.equal(validateRootClone(root, children), validateClone(root));
+  assert.equal(validateRootClone(root, children).entries, validateClone(root));
 }
 
 test("reuses validation of disjoint children without revisiting their descriptors", () => {
@@ -53,7 +53,7 @@ test("reuses validation of disjoint children without revisiting their descriptor
   const expected = validateClone(root);
   const children = validateCloneGraph(root.children);
   assert.equal(enumerations, 2);
-  assert.equal(validateRootClone(root, children), expected);
+  assert.equal(validateRootClone(root, children).entries, expected);
   assert.equal(enumerations, 2);
 });
 
@@ -71,6 +71,22 @@ test("preserves exact root entry counts for shared metadata and collection edges
     root.data = rootData({ alias });
     compareRootCount(root);
     assert.deepEqual(composeHast(root, options), cloneHast(root));
+  }
+});
+
+test("combines plain data detection of the root and its reused children", () => {
+  for (const [inRoot, inChildren] of [
+    [false, false],
+    [false, true],
+    [true, false],
+  ]) {
+    /** @type {Root} */
+    const root = { type: "root", children: [{ type: "text", value: "" }] };
+    if (inRoot) root.data = rootData({ value: new Set([1]) });
+    if (inChildren) root.children[0].data = { value: new Set([1]) };
+    const children = validateCloneGraph(root.children);
+    assert.equal(children.plain, !inChildren);
+    assert.equal(validateRootClone(root, children).plain, !inRoot && !inChildren);
   }
 });
 
